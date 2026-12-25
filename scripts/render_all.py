@@ -1,4 +1,4 @@
-# python render_all.py <episode dir> <out.mp4> [workers] [clay|comic|stopmotion] : renders in resumable parts cut at scene changes, joins them, adds the voice
+# python render_all.py <episode dir> <out.mp4> [workers] [clay|comic|stopmotion|wallet] : renders in resumable parts cut at scene changes, joins them, adds the voice
 # Finished parts are kept in <episode>/parts_<style>: delete a part (or the folder) after changing its shots.
 import sys,os,re,subprocess,math,time
 from concurrent.futures import ThreadPoolExecutor

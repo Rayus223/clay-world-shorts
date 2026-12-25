@@ -1,1 +1,1 @@
-{ "name": "clay-world-engine", "private": true, "version": "1.0.0", "dependencies": { "three": "0.170.0", "playwright": "^1.49.0", "@fontsource/fredoka": "^5.1.0", "@fontsource/bangers": "^5.1.0", "@fontsource/lilita-one": "^5.1.0" } }
+{ "name": "clay-world-engine", "private": true, "version": "1.0.0", "dependencies": { "three": "0.170.0", "playwright": "^1.49.0", "@fontsource/fredoka": "^5.1.0", "@fontsource/bangers": "^5.1.0", "@fontsource/lilita-one": "^5.1.0", "@fontsource/baloo-2": "^5.1.0", "@fontsource/oswald": "^5.1.0" } }

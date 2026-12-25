@@ -1,0 +1,6 @@
+// Starter episode for the wallet style: replace with your own shots. Times are seconds in vo.mp3 (see words.json).
+import { TAU, sin, cos, sm, eo, pop, mix, H, stage, planet, rim, COL, wal, cheer, hop, mini, safe, rain, sack, tag, shop, loaf, meter, GR, RD, YE, INK, shot } from '../engine/flat.js';
+export const KEYS = /^(everyone|\$.*|rich|bread|one)$/i; // words hung on a yellow price tag
+export const FIX = {}; // { '12.34': 'word' } corrects the caption word that starts at 12.34
+shot(0, (t, T) => { stage({ floor: 'none', sky: 'gold', y: 0 }, () => { planet(0, 40, 112, T * .1); for (let i = 0; i < 40; i++) rim(0, 40, 110, i / 40 * TAU + T * .1, () => mini(0, hop(T + H(i), 8, 16), 1, COL[i % 10], { i, up: 1, cash: 1 }), .36); safe(0, -84 + hop(T, 6, 14), .95, { mood: 'happy', lh: [-46, -34 + sin(T * 9) * 6], rh: [46, -34 + cos(T * 9) * 6] }); rain(22, { y0: -330, y1: 330, s: .7 }); }); meter('EVERYONE HAS', '$1,000,000', GR); });
+shot(2.4, (t, T) => { const u = pop((T - 3.6) / .3); stage({ sky: 'red', y: -92, z: mix(1, 1.08, eo(t / 2)) }, () => { shop(40, 230, 'BAKERY', { dark: 1, inside: () => loaf(60, -16, .9) }); wal(-92, 8 + (u ? hop(T, 9, 6) : 0), .86, { k: COL[0], cash: 1, mood: u ? 'shock' : 'joy', lx: 4, ...(u ? {} : cheer(T)) }); tag('$10,000', 66, -196, 34, YE, INK, -.05, u); }); meter('LOAVES LEFT', '1', RD); });
