@@ -32,6 +32,9 @@ shot(12.4, () => { /* build once */ return { s, up: (t, u) => { /* pose everythi
 
 Attach props to `g.L`, `g.R` (hands), `g.head`, `g.body`, `g.inner` so they follow.
 
+## Styles in code
+Write colours as normal hex; each style remaps them (`tint` for objects, `tone` for backgrounds, both in `world.js`). When animating `s.background` yourself, wrap colours in `tone('#ffbf0f')`. In `comic`, lit materials are swapped for flat ones when a shot is built, so do not replace materials inside `up`. To add a look: add a palette and material branch in `world.js`, an optional `post` pass in `film.js`, and a caption font.
+
 ## Props
 `bill(w)`, `stack(n,w)`, `sack(scale,label)`, `press()` (`.lev`, `.rol`), `house(wall,roof)`, `supercar(color)`, `bread()`, `sandwich()`, `plate(food)`, `table(w)`, `shop(name,color)`, `lounge()`, `parasol()` (`.top`), `wheat()`, `tree()`, `cloud(color,k)`, `glyph(ch,color,h)`.
 `dsign(w,h,fontSize,bg,fg)` sign whose text changes: `.set('$950,000')`; `post(sign, height)` adds a pole.

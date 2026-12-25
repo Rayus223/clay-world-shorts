@@ -1,13 +1,25 @@
 ---
 name: clay-world-shorts
-description: Make 9:16 clay-style 3D story Shorts/Reels (1080x1920) from a voiceover, like "This man just solved poverty" - tiny-planet worlds, round-headed clay people, falling money, signs and props, word-timed captions - fully animated in code with three.js, Playwright and ffmpeg. Use whenever the user has a voiceover MP3 (ElevenLabs etc.) or a script and wants an animated explainer, finance/economics/psychology/history Short, "tiny world" or "clay people" video, a faceless animated channel episode, or asks to change, re-time or re-render one made this way.
+description: Make 9:16 animated story Shorts/Reels (1080x1920) from a voiceover, like "This man just solved poverty" - tiny-planet worlds, cartoon people, falling money, signs and props, word-timed captions - in a smooth clay, flat 2D comic, or stop-motion plasticine look, fully animated in code with three.js, Playwright and ffmpeg. Use whenever the user has a voiceover MP3 (ElevenLabs etc.) or a script and wants an animated explainer, finance/economics/psychology/history Short, "tiny world", "clay people" or "comic cartoon" video, a faceless animated channel episode, or asks to change, re-time or re-render one made this way.
 ---
 
 # Clay World Shorts
 
-Turn a voiceover into a finished vertical video in which a tiny clay planet acts the story out. No footage, image models or paid services. Every frame is a pure function of time, so a hit on a word is just `pop(t, 40.65)`, and re-rendering is exact.
+Turn a voiceover into a finished vertical video in which a tiny planet acts the story out. No footage, image models or paid services. Every frame is a pure function of time, so a hit on a word is just `pop(t, 40.65)`, and re-rendering is exact.
 
 Needs Node.js 18+, ffmpeg/ffprobe, Python 3 with `faster-whisper numpy pillow`. A normal laptop GPU renders about 10 frames per second per worker; `SOFT=1` works without a GPU, slowly.
+
+## Three looks, one set of scenes
+
+The same `shots.js` renders in any style, so offering a second look costs one render, not a new video.
+
+| `--style` | Look | Good for |
+|---|---|---|
+| `clay` (default) | Smooth bright 3D clay, simple round-headed people, soft rounded captions | Friendly, clean, premium |
+| `comic` | Flat 2D cartoon: ink outlines, sun rays, print dots, bulgy-eyed characters, comic lettering | Loud, funny, not clay at all |
+| `stopmotion` | Lumpy plasticine, thumbprints, 12 poses a second, soft focus, tabletop set | Handmade, moody |
+
+Ask which look the user wants if it is unclear, or show the same six stills in two styles. "A different style" usually means a different *medium*: go from clay to comic, not clay to another clay. Check stills again per style, because the cartoon people have bigger noses and hands than the clay ones and props can poke through.
 
 ## Workflow
 
@@ -20,9 +32,9 @@ Needs Node.js 18+, ffmpeg/ffprobe, Python 3 with `faster-whisper numpy pillow`. 
 3. **Plan shots in a table before coding**: start time, line, what we *see*. See "Directing".
 4. **Write `shots.js`.** Read `references/api.md` first, then copy scenes from `examples/millionaire/shots.js`, a complete 138-second episode.
 5. **Check stills** (from `<project>/engine`):
-   `node render_film.cjs ../<ep>/shots.js ../<ep>/words.json --stills auto --out ../<ep>/stills`
+   `node render_film.cjs ../<ep>/shots.js ../<ep>/words.json --style clay --stills auto --out ../<ep>/stills`
    then `python SKILL/scripts/sheet.py ../<ep>/stills sheet.jpg 0 28` and **look at the sheet**. `auto` takes two stills per shot; add `--part 0/2` and `--part 1/2` in two processes to go faster. Also check the exact moments things land. Fix, repeat. The first pass always has cropping problems.
-6. **Render**: `python SKILL/scripts/render_all.py <project>/<ep> out.mp4 3`. It renders parts in parallel, resumes if stopped, and levels the voice toward -14 LUFS (single pass, so expect -14 to -16). Parts are cached: **delete `<ep>/parts` after editing shots.** Run it in the background.
+6. **Render**: `python SKILL/scripts/render_all.py <project>/<ep> out.mp4 3 clay` (workers, then style). It renders parts in parallel, resumes if stopped, and levels the voice toward -14 LUFS (single pass, so expect -14 to -16). Parts are cached: **delete `<ep>/parts_<style>` after editing shots.** Run it in the background.
 7. **Check the finished file**: ffprobe the duration and streams, make a contact sheet from the MP4, and look at consecutive frames around the fast moments.
 
 If the user is undecided on the look, show about six stills before animating everything. Add no music or effects unless asked; many users mix their own.

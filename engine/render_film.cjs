@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
   const p = await b.newPage({ viewport: { width: 540, height: 960 } }); let bad = 0;
   p.on('pageerror', e => { bad = 1; console.error('[pageerror]', e.message, (e.stack || '').split('\n')[1] || ''); }); p.on('console', m => m.type() === 'error' && console.error('[page]', m.text()));
   await p.addInitScript(w => { window.WORDS = w; }, JSON.parse(fs.readFileSync(words, 'utf8')));
-  await p.goto(pathToFileURL(path.join(__dirname, 'film.html')).href + '?ep=' + encodeURIComponent(pathToFileURL(path.resolve(ep)).href));
+  await p.goto(pathToFileURL(path.join(__dirname, 'film.html')).href + '?ep=' + encodeURIComponent(pathToFileURL(path.resolve(ep)).href) + (arg('style') ? '&style=' + arg('style') : ''));
   await p.waitForFunction(() => window.readyFlag, null, { timeout: 60000 }); await p.evaluate(() => window.ready);
   const fps = +(arg('fps') || 30), out = arg('out'), t0 = Date.now(); let n = 0;
   if (arg('stills')) { fs.mkdirSync(out, { recursive: true }); let ts = arg('stills').split(',');

@@ -1,8 +1,14 @@
 # Clay World Shorts
 
-A skill for Claude that turns a voiceover into a finished, animated 9:16 Short: tiny clay planets, clay people, falling money and word-timed captions. Everything is drawn in code, so no footage or image model is needed.
+A skill for Claude that turns a voiceover into a finished, animated 9:16 Short: tiny planets, cartoon people, falling money and word-timed captions. The same scenes render in three looks: **clay**, **comic** (flat 2D cartoon) and **stop-motion**. Everything is drawn in code, so no footage or image model is needed.
 
-![Sample frames](assets/preview.jpg)
+Clay:
+
+![Clay frames](assets/preview.jpg)
+
+Comic:
+
+![Comic frames](assets/preview-comic.jpg)
 
 ## Install
 
@@ -12,7 +18,7 @@ Claude Code:
 git clone https://github.com/Rayus223/clay-world-shorts ~/.claude/skills/clay-world-shorts
 ```
 
-Then send Claude your voiceover and say: *"Make a clay world Short from this voiceover."*
+Then send Claude your voiceover and say: *"Make a clay world Short from this voiceover"*, or *"...in the comic style"*.
 
 Claude app: download this repo as a ZIP and add it as a skill in Claude's settings.
 
